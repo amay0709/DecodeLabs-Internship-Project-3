@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>QuizVerse</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- Chart -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+
+    <div class="logo">QuizVerse</div>
+
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#categories">Categories</a>
+      <a href="#leaderboard">Leaderboard</a>
+    </div>
+
+    <button class="theme-btn" id="themeToggle">
+      <i class="fa-solid fa-moon"></i>
+    </button>
+
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Interactive <span>Quiz Platform</span>
+      </h1>
+
+      <p>
+        Challenge yourself with animated quizzes, timers,
+        score tracking, leaderboards, and beautiful UI.
+      </p>
+
+      <button class="btn primary-btn" id="scrollBtn">
+        Explore Categories
+      </button>
+
+    </div>
+
+    <div class="hero-card">
+
+      <h2>Platform Stats</h2>
+
+      <div class="stats">
+
+        <div class="stat-box">
+          <h3>10K+</h3>
+          <p>Players</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>500+</h3>
+          <p>Questions</p>
+        </div>
+
+        <div class="stat-box">
+          <h3>50+</h3>
+          <p>Quizzes</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Categories -->
+  <section class="categories" id="categories">
+
+    <h2 class="section-title">Choose Category</h2>
+
+    <div class="search-box">
+      <input type="text" id="searchInput"
+        placeholder="Search category...">
+    </div>
+
+    <div class="category-grid">
+
+      <div class="category-card">
+        <i class="fa-solid fa-code"></i>
+        <h3>Programming</h3>
+      </div>
+
+      <div class="category-card">
+        <i class="fa-solid fa-flask"></i>
+        <h3>Science</h3>
+      </div>
+
+      <div class="category-card">
+        <i class="fa-solid fa-film"></i>
+        <h3>Movies</h3>
+      </div>
+
+      <div class="category-card">
+        <i class="fa-solid fa-futbol"></i>
+        <h3>Sports</h3>
+      </div>
+
+      <div class="category-card">
+        <i class="fa-solid fa-microchip"></i>
+        <h3>Technology</h3>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Quiz Section -->
+  <section class="quiz-section hidden" id="quizSection">
+
+    <div class="quiz-card">
+
+      <div class="quiz-top">
+
+        <div>
+          <h3 id="questionNumber">Question 1</h3>
+          <p id="timer">15s</p>
+        </div>
+
+        <div class="score-box">
+          Score:
+          <span id="score">0</span>
+        </div>
+
+      </div>
+
+      <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <h2 id="question">Question</h2>
+
+      <div class="options" id="options"></div>
+
+      <div class="quiz-buttons">
+
+        <button class="btn secondary-btn"
+          id="prevBtn">
+          Previous
+        </button>
+
+        <button class="btn primary-btn"
+          id="nextBtn">
+          Next
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- Result -->
+  <section class="result-section hidden"
+    id="resultSection">
+
+    <div class="result-card">
+
+      <h1>Quiz Completed 🎉</h1>
+
+      <h2>
+        Final Score:
+        <span id="finalScore"></span>
+      </h2>
+
+      <canvas id="resultChart"></canvas>
+
+      <button class="btn primary-btn"
+        onclick="location.reload()">
+        Play Again
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- Leaderboard -->
+  <section class="leaderboard" id="leaderboard">
+
+    <h2 class="section-title">Leaderboard</h2>
+
+    <div class="leaderboard-card">
+
+      <div class="leaderboard-item">
+        <span>🥇 Alex</span>
+        <span>95</span>
+      </div>
+
+      <div class="leaderboard-item">
+        <span>🥈 Sarah</span>
+        <span>90</span>
+      </div>
+
+      <div class="leaderboard-item">
+        <span>🥉 John</span>
+        <span>85</span>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+
+</body>
+</html>
